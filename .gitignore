@@ -12,3 +12,7 @@ CMakeSettings.json
 *.exe
 *.pdb
 *.ilk
+materials/
+~$*.docx
+*.log
+.idea/
