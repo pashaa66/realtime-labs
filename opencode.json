@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["materials/INDEX.md"],
+  "permission": {
+    "edit": "allow",
+    "bash": {
+      "*": "ask",
+	"Get-ChildItem *": "allow",
+	"Get-Content *": "allow",
+	"Select-String *": "allow",
+	"Test-Path *": "allow",
+	"Select-Object *": "allow",
+	"Get-Location": "allow"
+      "cmake *": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git add*": "allow",
+      "git commit*": "ask",
+      "git push*": "deny",
+      "powershell -File .\\tools\\*": "allow",
+	"& .\\tools\\build.ps1 *": "allow",
+"& .\\tools\\check-style.ps1*": "allow",
+"& .\\tools\\report-to-docx.ps1 *": "allow"
+      ".\\tools\\*": "allow"
+    }
+  }
+}
