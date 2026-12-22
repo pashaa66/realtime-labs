@@ -205,6 +205,9 @@ int main() {
                 for (unsigned int i = 0; i < batch_size && !finished.load(); ++i) {
                     if (stack.pop()) {
                         ++writer_versions;
+                        if (next_index > 0) {
+                            --next_index;
+                        }
                     } else {
                         empty = true;
                         break;
@@ -212,8 +215,8 @@ int main() {
                 }
                 if (empty) {
                     next_index = 0;
-                    adding = true;
                 }
+                adding = true;
             }
         }
     });
